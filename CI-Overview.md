@@ -54,3 +54,17 @@ Image tests ensure that osbuild-composer can provide an image build manifest to 
 Integration tests try to simulate the customer experience using customer-facing tools, such as `composer-cli`. These tests build images and attempt to boot them with libvirt. For AWS images, the tests use osbuild-composer's built-in upload feature to send the image to S3, import it into a snapshot, and register it as an AMI.
 
 These tests can run without virtualization support, but they will be slower. We allow them to run in PSI OpenStack and AWS.
+
+# FAQ
+
+## How do I access an instance that is running a test?
+
+First, ensure that your ssh key is present in the `schutzbot/team_ssh_keys.txt` file. Make a pull request to add your key.
+
+Next, find which agent is running the job. Each pipeline stage has a step that dumps the CI machine information using the `schutzbot/ci_details.sh` script. The IP address for the instance is provided in the output. Use the private (`10.x`) address for any systems in PSI OpenStack and the public address for AWS systems.
+
+For Fedora systems, use the `fedora` user. For RHEL systems, use the `ec2-user` user.
+
+## How long are tests allowed to run?
+
+Although there are no limits for individual tests or test stages, there is a 3 hour limit on the entire pipeline.
