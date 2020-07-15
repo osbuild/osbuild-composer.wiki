@@ -6,3 +6,29 @@ Jenkins has an extensive agent system where jobs can run on various systems. Our
 
 * **PSI OpenStack:** A deployment of OpenStack on Red Hat's internal network. The agents are x86_64 only.
 * **AWS EC2:** We can build instances on EC2 and run tests there on aarch64 and x86_64.
+
+On both clouds, we start with a cloud base image provided by the Fedora project or Red Hat Enterprise Linux. The images are stripped down to the most minimal components. Jenkins builds these instances on demand (when new jobs start that need an agent) and tears them down when the jobs are complete.
+
+Jenkins connects to these instances via SSH and runs various tests depending on what the pipeline (`schutzbot/Jenkinsfile`) specifies. Jenkins needs Java on the agents and that is taken care of with an agent init script (on PSI OpenStack) or cloud-init scripts (on AWS). These scripts ensure that required packages, such as `git` and `openjdk`, are installed. They also ensure that RHEL instances are properly registered with RHN.
+
+# Testing pipeline
+
+Jenkins pipelines are Groovy scripts that define what should be run and where it should be run. Our pipelines are [declarative pipelines](https://www.jenkins.io/doc/book/pipeline/syntax/#declarative-pipeline). These are easier for humans to parse and this is the recommended practice from the Jenkins community.
+
+The pipeline contains several important sections for testing.
+
+## Mock build
+
+The first step in the pipeline is building the RPMs in mock. The `schutzbot/mockbuild.sh` script ensures that we can build RPMs from the latest osbuild-composer master branch or from a proposed change in a pull request.
+
+The script does the following:
+
+* Installs tools to build RPMs and a dnf repository
+* Registers the instance with RHN (if it is a RHEL instance)
+* Builds source RPMs
+* Uses mock to compile those source RPMs into binary RPMs (also enables `--with=tests` to build the test package)
+* Creates a dnf repository from the RPMs
+* Uploads the dnf repository to AWS S3
+* Stashes a copy of the repo file that points to the dnf repository (used for deployment later)
+
+*Why use mock?* Using mock ensures that the dependencies set in the RPMs are done correctly and it provides a clean method for building RPMs. Building without mock may cause you to miss RPM build errors since you have customized the system.
