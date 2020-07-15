@@ -31,4 +31,18 @@ The script does the following:
 * Uploads the dnf repository to AWS S3
 * Stashes a copy of the repo file that points to the dnf repository (used for deployment later)
 
-*Why use mock?* Using mock ensures that the dependencies set in the RPMs are done correctly and it provides a clean method for building RPMs. Building without mock may cause you to miss RPM build errors since you have customized the system.
+**Why use mock?** Using mock ensures that the dependencies set in the RPMs are done correctly and it provides a clean method for building RPMs. Building without mock may cause you to miss RPM build errors since you have customized the system.
+
+Credentials for uploading to AWS S3 are provided via the pipeline itself. The AWS credentials are stored in Jenkins as a credential and Jenkins exports the credentials as well-known environment variables for `s3cmd` to use for uploading.
+
+## Base tests
+
+Base tests are the most basic tests that ensure low-level pieces of the software are working. This includes tests for `dnf-json`, the weldr API, and various `composer-cli` commands. They run on all distributions and architectures.
+
+## Image tests
+
+Image tests ensure that osbuild-composer can provide an image build manifest to osbuild and get a valid result. The tests run multiple steps:
+
+* Provide a pre-built image manifest to osbuild for building
+* Verifying that the image built has the right components inside (`image-info`)
+* Booting the instance locally (with `qemu`) or in a cloud (this step is optional)
