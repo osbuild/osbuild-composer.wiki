@@ -46,3 +46,11 @@ Image tests ensure that osbuild-composer can provide an image build manifest to 
 * Provide a pre-built image manifest to osbuild for building
 * Verifying that the image built has the right components inside (`image-info`)
 * Booting the instance locally (with `qemu`) or in a cloud (this step is optional)
+
+💣 **Virtualization capabilities are required.** These tests must run on a system where KVM virtualization is accelerated. This could be a bare metal host with virtualization support of a VM with nested virtualization support enabled. These tests are currently restricted to PSI OpenStack since AWS has very limited nested virtualization options.
+
+## Integration tests
+
+Integration tests try to simulate the customer experience using customer-facing tools, such as `composer-cli`. These tests build images and attempt to boot them with libvirt. For AWS images, the tests use osbuild-composer's built-in upload feature to send the image to S3, import it into a snapshot, and register it as an AMI.
+
+These tests can run without virtualization support, but they will be slower. We allow them to run in PSI OpenStack and AWS.
