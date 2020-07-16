@@ -6,4 +6,4 @@ Failures on the master branch for osbuild-composer (with pipeline numbers):
 
 [169](https://osbuildci.cloud.paas.psi.redhat.com/blue/organizations/jenkins/osbuild%2Fosbuild-composer/detail/master/169/pipeline)
 
-* useradd `/home/redhat` (issue osbuild/osbuild-composer#816)
+* useradd `/home/redhat` ([osbuild/osbuild-composer#816](https://github.com/osbuild/osbuild-composer/issues/816))
