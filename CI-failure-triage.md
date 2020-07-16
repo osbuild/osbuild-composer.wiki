@@ -13,6 +13,9 @@ Failures on the master branch for osbuild-composer (with pipeline numbers):
 # [167](https://osbuildci.cloud.paas.psi.redhat.com/blue/organizations/jenkins/osbuild%2Fosbuild-composer/detail/master/167/pipeline)
 
 * curl error code 28
+
+# [166](https://osbuildci.cloud.paas.psi.redhat.com/blue/organizations/jenkins/osbuild%2Fosbuild-composer/detail/master/167/pipeline)
+
 * python3-unbound [installation failed](https://osbuildci.cloud.paas.psi.redhat.com/job/osbuild/job/osbuild-composer/job/master/166/artifact/rhel8-image/rhel_8-x86_64-ami-boot.json.log)
 
 # Appendix
